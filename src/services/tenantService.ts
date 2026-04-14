@@ -1,0 +1,34 @@
+import { supabase } from "@/integrations/supabase/client";
+import type { TenantInsert } from "@/types";
+
+export async function getTenantBySlug(slug: string) {
+  const { data, error } = await supabase
+    .from("tenants")
+    .select("*")
+    .eq("slug", slug)
+    .single();
+  if (error) throw error;
+  return data;
+}
+
+export async function getTenantByOwner(ownerId: string) {
+  const { data, error } = await supabase
+    .from("tenants")
+    .select("*")
+    .eq("owner_id", ownerId)
+    .single();
+  if (error) return null;
+  return data;
+}
+
+export async function createTenant(tenant: TenantInsert) {
+  const { data, error } = await supabase.from("tenants").insert(tenant).select().single();
+  if (error) throw error;
+  return data;
+}
+
+export async function updateTenant(id: string, updates: Partial<TenantInsert>) {
+  const { data, error } = await supabase.from("tenants").update(updates).eq("id", id).select().single();
+  if (error) throw error;
+  return data;
+}
