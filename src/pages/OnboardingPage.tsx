@@ -28,26 +28,34 @@ export default function OnboardingPage() {
   <p className="text-sm text-muted-foreground text-center">
   Cadastro disponível apenas para clientes autorizados.
 </p>
-  const handleSubmit = async (e: React.FormEvent) => {
-  e.preventDefault();
-  if (!user) return;
-
  const handleSubmit = async (e: React.FormEvent) => {
   e.preventDefault();
   if (!user) return;
 
-  const message = `Olá! Tenho interesse no cardápio digital.%0A
+  const allowedEmails = [
+    "seuemail@gmail.com",
+    "cliente@empresa.com"
+  ];
+
+  const email = user.email || "";
+
+  const isAllowed = allowedEmails.includes(email);
+
+  // BLOQUEIO DE LEAD (não autorizado)
+  if (!isAllowed) {
+    const message = `Olá! Tenho interesse no cardápio digital.%0A
 Nome do restaurante: ${name}%0A
 WhatsApp: ${whatsapp}%0A
-Email: ${user.email}`;
+Email: ${email}`;
 
-  window.open(
-    `https://wa.me/5581998446497?text=${message}`,
-    "_blank"
-  );
-  toast.error("Recebemos seu interesse. Em breve entraremos em contato.");
-  return;
-};
+    window.open(
+      `https://wa.me/5581998446497?text=${message}`,
+      "_blank"
+    );
+
+    toast.error("Recebemos seu interesse. Em breve entraremos em contato.");
+    return;
+  }
 
   setLoading(true);
 
@@ -63,6 +71,7 @@ Email: ${user.email}`;
     navigate("/admin");
   } catch (err: any) {
     toast.error(err.message || "Erro ao criar restaurante");
+  } finally {
     setLoading(false);
   }
 };
