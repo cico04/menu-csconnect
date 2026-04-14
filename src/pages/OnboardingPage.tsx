@@ -25,24 +25,41 @@ export default function OnboardingPage() {
 
   if (loading) return <div className="min-h-screen flex items-center justify-center text-muted-foreground">Carregando...</div>;
 
+  <p className="text-sm text-muted-foreground text-center">
+  Cadastro disponível apenas para clientes autorizados.
+</p>
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!user) return;
-    setLoading(true);
-    try {
-      await createTenant({
-        owner_id: user.id,
-        name,
-        slug: slugify(name),
-        whatsapp: whatsapp.replace(/\D/g, ""),
-      });
-      navigate("/admin");
-      toast.success("Restaurante criado com sucesso!");
-    } catch (err: any) {
-      toast.error(err.message || "Erro ao criar restaurante");
-      setLoading(false);
-    }
-  };
+  e.preventDefault();
+  if (!user) return;
+
+  const allowedEmails = [
+    "seuemail@dominio.com",
+    "cliente1@email.com",
+    "cliente2@email.com",
+  ];
+
+  if (!allowedEmails.includes(user.email || "")) {
+    toast.error("Cadastro não autorizado. Fale com o suporte.");
+    return;
+  }
+
+  setLoading(true);
+
+  try {
+    await createTenant({
+      owner_id: user.id,
+      name,
+      slug: slugify(name),
+      whatsapp: whatsapp.replace(/\D/g, ""),
+    });
+
+    toast.success("Restaurante criado com sucesso!");
+    navigate("/admin");
+  } catch (err: any) {
+    toast.error(err.message || "Erro ao criar restaurante");
+    setLoading(false);
+  }
+};
 
   return (
     <div className="min-h-screen bg-background flex items-center justify-center px-4">

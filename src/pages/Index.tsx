@@ -14,10 +14,14 @@ export default function LandingPage() {
       {/* Hero */}
       <nav className="flex items-center justify-between px-6 py-4 max-w-6xl mx-auto">
         <div className="flex items-center gap-2">
-          <div className="w-9 h-9 gradient-primary rounded-xl flex items-center justify-center">
-            <UtensilsCrossed className="w-5 h-5 text-primary-foreground" />
-          </div>
-          <span className="font-bold text-lg">MenuSaaS</span>
+          <div className="w-9 h-9 rounded-xl overflow-hidden flex items-center justify-center">
+  <img
+    src="/favicon.ico"
+    alt="Logo"
+    className="w-full h-full object-cover"
+  />
+</div>
+          <span className="font-bold text-lg">Menu CSConnect</span>
         </div>
         <Link to="/login">
           <Button variant="outline" className="rounded-xl">Entrar</Button>
@@ -34,7 +38,7 @@ export default function LandingPage() {
         </p>
         <Link to="/login">
           <Button size="lg" className="gradient-primary text-primary-foreground border-0 rounded-xl text-lg px-8 h-14">
-            Começar Grátis <ArrowRight className="w-5 h-5 ml-2" />
+            Comece Já <ArrowRight className="w-5 h-5 ml-2" />
           </Button>
         </Link>
       </section>
@@ -58,7 +62,7 @@ export default function LandingPage() {
       <section className="px-6 py-16 max-w-4xl mx-auto text-center">
         <div className="gradient-primary rounded-3xl p-12">
           <h2 className="text-3xl font-bold text-primary-foreground mb-4">Pronto para começar?</h2>
-          <p className="text-primary-foreground/80 mb-6">Crie sua conta gratuita e tenha seu cardápio online funcionando hoje.</p>
+          <p className="text-primary-foreground/80 mb-6">Entre em contato, contrate seu plano e tenha seu cardápio online funcionando em minutos.</p>
           <Link to="/login">
             <Button size="lg" variant="secondary" className="rounded-xl text-lg px-8 h-14 font-semibold">
               Criar meu cardápio <ArrowRight className="w-5 h-5 ml-2" />
@@ -68,7 +72,7 @@ export default function LandingPage() {
       </section>
 
       <footer className="px-6 py-8 text-center text-sm text-muted-foreground border-t">
-        <p>© {new Date().getFullYear()} MenuSaaS. Todos os direitos reservados.</p>
+        <p>© {new Date().getFullYear()} MenuCsConnect. Todos os direitos reservados.</p>
       </footer>
     </div>
   );
