@@ -79,17 +79,17 @@ export default function LandingPage() {
   href="https://wa.me/5581998446497?text=Olá! Quero meu cardápio digital."
   target="_blank"
   rel="noopener noreferrer"
-  className="fixed bottom-4 right-4 z-[9999] flex items-center gap-2 rounded-full bg-green-500 px-4 py-2 text-sm font-semibold text-white shadow-lg hover:scale-105 transition"
+  className="fixed bottom-4 right-4 z-[9999] flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-2 text-sm font-semibold text-white shadow-lg transition hover:scale-105"
 >
   <svg
     xmlns="http://www.w3.org/2000/svg"
-    width="18"
-    height="18"
-    fill="currentColor"
-    viewBox="0 0 24 24"
+    viewBox="0 0 32 32"
+    className="h-5 w-5 fill-current"
   >
-    <path d="M20.52 3.48A11.79 11.79 0 0 0 12.04 0C5.43 0 .06 5.37.06 11.98c0 2.11.55 4.18 1.6 6L0 24l6.2-1.63a11.9 11.9 0 0 0 5.84 1.49h.01c6.61 0 11.98-5.37 11.98-11.98 0-3.2-1.25-6.21-3.51-8.4Z" />
+    <path d="M19.11 17.2c-.27-.13-1.6-.79-1.85-.88-.25-.09-.43-.13-.61.14-.18.27-.7.88-.86 1.06-.16.18-.32.2-.59.07-.27-.13-1.15-.42-2.19-1.34-.81-.72-1.36-1.61-1.52-1.88-.16-.27-.02-.41.12-.54.12-.12.27-.32.41-.48.14-.16.18-.27.27-.45.09-.18.04-.34-.02-.48-.07-.13-.61-1.47-.84-2.01-.22-.53-.44-.46-.61-.47h-.52c-.18 0-.47.07-.71.34-.25.27-.95.93-.95 2.26 0 1.33.97 2.62 1.1 2.8.14.18 1.9 2.9 4.6 4.06.64.28 1.14.44 1.53.57.64.2 1.22.17 1.68.1.51-.08 1.6-.65 1.82-1.28.23-.63.23-1.17.16-1.28-.07-.1-.25-.17-.52-.3z" />
+    <path d="M16.01 3C8.83 3 3 8.82 3 16c0 2.54.74 5.01 2.14 7.13L3 29l5.99-2.09A12.93 12.93 0 0 0 16.01 29C23.18 29 29 23.18 29 16S23.18 3 16.01 3zm0 23.65c-2.17 0-4.29-.58-6.14-1.67l-.44-.26-3.56 1.24 1.16-3.47-.29-.45A10.63 10.63 0 0 1 5.36 16c0-5.87 4.78-10.65 10.65-10.65 2.84 0 5.51 1.1 7.52 3.12A10.57 10.57 0 0 1 26.66 16c0 5.87-4.78 10.65-10.65 10.65z" />
   </svg>
+
   Fale agora
 </a>
     </div>
