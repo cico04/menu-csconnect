@@ -65,6 +65,7 @@ Email: ${email}`;
       name,
       slug: slugify(name),
       whatsapp: whatsapp.replace(/\D/g, ""),
+      ativo: "N",
     });
 
     toast.success("Restaurante criado com sucesso!");

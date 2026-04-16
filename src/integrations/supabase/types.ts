@@ -237,6 +237,7 @@ export type Database = {
       tenants: {
         Row: {
           address: string | null
+          ativo: string
           created_at: string
           description: string | null
           id: string
@@ -245,11 +246,13 @@ export type Database = {
           name: string
           owner_id: string
           slug: string
+          theme_color?: string | null
           updated_at: string
           whatsapp: string
         }
         Insert: {
           address?: string | null
+          ativo?: string
           created_at?: string
           description?: string | null
           id?: string
@@ -258,11 +261,13 @@ export type Database = {
           name: string
           owner_id: string
           slug: string
+          theme_color?: string | null
           updated_at?: string
           whatsapp: string
         }
         Update: {
           address?: string | null
+          ativo?: string
           created_at?: string
           description?: string | null
           id?: string
@@ -271,6 +276,7 @@ export type Database = {
           name?: string
           owner_id?: string
           slug?: string
+          theme_color?: string | null
           updated_at?: string
           whatsapp?: string
         }
