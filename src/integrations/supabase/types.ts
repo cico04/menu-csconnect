@@ -84,6 +84,44 @@ export type Database = {
           },
         ]
       }
+      delivery_zones: {
+  Row: {
+    id: string
+    tenant_id: string
+    name: string
+    fee: number
+    active: boolean
+    sort_order: number
+    created_at: string
+  }
+  Insert: {
+    id?: string
+    tenant_id: string
+    name: string
+    fee?: number
+    active?: boolean
+    sort_order?: number
+    created_at?: string
+  }
+  Update: {
+    id?: string
+    tenant_id?: string
+    name?: string
+    fee?: number
+    active?: boolean
+    sort_order?: number
+    created_at?: string
+  }
+  Relationships: [
+    {
+      foreignKeyName: "delivery_zones_tenant_id_fkey"
+      columns: ["tenant_id"]
+      isOneToOne: false
+      referencedRelation: "tenants"
+      referencedColumns: ["id"]
+    },
+  ]
+}
       order_items: {
         Row: {
           id: string
@@ -249,6 +287,10 @@ export type Database = {
           theme_color?: string | null
           updated_at: string
           whatsapp: string
+          pickup_enabled: boolean
+          delivery_enabled: boolean
+          delivery_mode: string
+          flat_delivery_fee: number
         }
         Insert: {
           address?: string | null
@@ -264,6 +306,10 @@ export type Database = {
           theme_color?: string | null
           updated_at?: string
           whatsapp: string
+          pickup_enabled?: boolean
+          delivery_enabled?: boolean
+          delivery_mode?: string
+          flat_delivery_fee?: number
         }
         Update: {
           address?: string | null
@@ -279,6 +325,10 @@ export type Database = {
           theme_color?: string | null
           updated_at?: string
           whatsapp?: string
+          pickup_enabled?: boolean
+          delivery_enabled?: boolean
+          delivery_mode?: string
+          flat_delivery_fee?: number
         }
         Relationships: []
       }

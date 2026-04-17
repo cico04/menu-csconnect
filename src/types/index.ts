@@ -14,6 +14,8 @@ export type Order = Tables["orders"]["Row"];
 export type OrderInsert = Tables["orders"]["Insert"];
 export type OrderItem = Tables["order_items"]["Row"];
 export type OrderItemInsert = Tables["order_items"]["Insert"];
+export type DeliveryZone = Tables["delivery_zones"]["Row"];
+export type DeliveryZoneInsert = Tables["delivery_zones"]["Insert"];
 
 export interface CartItem {
   product: Product;
@@ -25,6 +27,8 @@ export interface CheckoutData {
   cpf: string;
   phone: string;
   address: string;
+  number: string;
+  complement: string;
   notes?: string;
 }
 
