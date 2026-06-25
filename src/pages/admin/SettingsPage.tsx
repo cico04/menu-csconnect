@@ -47,13 +47,13 @@ export default function SettingsPage() {
   });
 
   const themeOptions = [
-    "#FF512F", // Laranja vibrante (Sunset)
-    "#FF007A", // Rosa/Magenta moderno
-    "#00F2FE", // Azul oceano claro
-    "#10D19D", // Verde esmeralda/mint
-    "#7F00FF", // Roxo profundo
-    "#FFD700", // Amarelo ouro premium
-    "#0F2027", // Preto azulado (Dark mode sofisticado)
+    "linear-gradient(to right, #f12711, #f5af19)", // Laranja Fogo
+    "linear-gradient(to right, #ff416c, #ff4b2b)", // Rosa/Vermelho
+    "linear-gradient(to right, #00c6ff, #0072ff)", // Azul Profundo
+    "linear-gradient(to right, #11998e, #38ef7d)", // Verde Natureza
+    "linear-gradient(to right, #8A2387, #E94057)", // Pôr do sol (Roxo/Rosa)
+    "linear-gradient(to right, #FDFC47, #24FE41)", // Neon Limão
+    "linear-gradient(to right, #0f2027, #2c5364)", // Dark Elegante
   ];
 
   const handleLogoUpload = async (
