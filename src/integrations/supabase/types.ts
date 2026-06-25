@@ -14,6 +14,21 @@ export type Database = {
   }
   public: {
     Tables: {
+      allowed_signup_emails: {
+        Row: {
+          created_at: string
+          email: string
+        }
+        Insert: {
+          created_at?: string
+          email: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+        }
+        Relationships: []
+      }
       categories: {
         Row: {
           created_at: string
@@ -85,43 +100,43 @@ export type Database = {
         ]
       }
       delivery_zones: {
-  Row: {
-    id: string
-    tenant_id: string
-    name: string
-    fee: number
-    active: boolean
-    sort_order: number
-    created_at: string
-  }
-  Insert: {
-    id?: string
-    tenant_id: string
-    name: string
-    fee?: number
-    active?: boolean
-    sort_order?: number
-    created_at?: string
-  }
-  Update: {
-    id?: string
-    tenant_id?: string
-    name?: string
-    fee?: number
-    active?: boolean
-    sort_order?: number
-    created_at?: string
-  }
-  Relationships: [
-    {
-      foreignKeyName: "delivery_zones_tenant_id_fkey"
-      columns: ["tenant_id"]
-      isOneToOne: false
-      referencedRelation: "tenants"
-      referencedColumns: ["id"]
-    },
-  ]
-}
+        Row: {
+          active: boolean
+          created_at: string
+          fee: number
+          id: string
+          name: string
+          sort_order: number
+          tenant_id: string
+        }
+        Insert: {
+          active?: boolean
+          created_at?: string
+          fee?: number
+          id?: string
+          name: string
+          sort_order?: number
+          tenant_id: string
+        }
+        Update: {
+          active?: boolean
+          created_at?: string
+          fee?: number
+          id?: string
+          name?: string
+          sort_order?: number
+          tenant_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "delivery_zones_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       order_items: {
         Row: {
           id: string
@@ -275,60 +290,60 @@ export type Database = {
       tenants: {
         Row: {
           address: string | null
-          ativo: string
+          ativo: string | null
           created_at: string
+          delivery_enabled: boolean | null
+          delivery_mode: string | null
           description: string | null
+          flat_delivery_fee: number | null
           id: string
           is_open: boolean
           logo_url: string | null
           name: string
           owner_id: string
+          pickup_enabled: boolean | null
           slug: string
-          theme_color?: string | null
+          theme_color: string | null
           updated_at: string
           whatsapp: string
-          pickup_enabled: boolean
-          delivery_enabled: boolean
-          delivery_mode: string
-          flat_delivery_fee: number
         }
         Insert: {
           address?: string | null
-          ativo?: string
+          ativo?: string | null
           created_at?: string
+          delivery_enabled?: boolean | null
+          delivery_mode?: string | null
           description?: string | null
+          flat_delivery_fee?: number | null
           id?: string
           is_open?: boolean
           logo_url?: string | null
           name: string
           owner_id: string
+          pickup_enabled?: boolean | null
           slug: string
           theme_color?: string | null
           updated_at?: string
           whatsapp: string
-          pickup_enabled?: boolean
-          delivery_enabled?: boolean
-          delivery_mode?: string
-          flat_delivery_fee?: number
         }
         Update: {
           address?: string | null
-          ativo?: string
+          ativo?: string | null
           created_at?: string
+          delivery_enabled?: boolean | null
+          delivery_mode?: string | null
           description?: string | null
+          flat_delivery_fee?: number | null
           id?: string
           is_open?: boolean
           logo_url?: string | null
           name?: string
           owner_id?: string
+          pickup_enabled?: boolean | null
           slug?: string
           theme_color?: string | null
           updated_at?: string
           whatsapp?: string
-          pickup_enabled?: boolean
-          delivery_enabled?: boolean
-          delivery_mode?: string
-          flat_delivery_fee?: number
         }
         Relationships: []
       }
@@ -337,7 +352,15 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      is_tenant_owner: { Args: { _tenant_id: string }; Returns: boolean }
+      create_order: {
+        Args: {
+          p_customer: Json
+          p_items: Json
+          p_notes?: string
+          p_tenant_id: string
+        }
+        Returns: string
+      }
     }
     Enums: {
       [_ in never]: never
