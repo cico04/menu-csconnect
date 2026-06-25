@@ -5,48 +5,28 @@ export async function createOrder(
   tenantId: string,
   customerData: CheckoutData,
   items: CartItem[],
-  total: number
+  _total: number
 ) {
-  // Create customer
-  const { data: customer, error: custErr } = await supabase
-    .from("customers")
-    .insert({
-      tenant_id: tenantId,
+  // Order totals and item prices are computed server-side from the
+  // products table inside the create_order Postgres function. The client
+  // only supplies tenant id, customer info, and product ids + quantities.
+  const { data, error } = await supabase.rpc("create_order", {
+    p_tenant_id: tenantId,
+    p_customer: {
       name: customerData.name,
       cpf: customerData.cpf,
       phone: customerData.phone,
       address: customerData.address,
-    })
-    .select()
-    .single();
-  if (custErr) throw custErr;
+    },
+    p_items: items.map(item => ({
+      product_id: item.product.id,
+      quantity: item.quantity,
+    })),
+    p_notes: customerData.notes || null,
+  });
 
-  // Create order
-  const { data: order, error: orderErr } = await supabase
-    .from("orders")
-    .insert({
-      tenant_id: tenantId,
-      customer_id: customer.id,
-      total,
-      notes: customerData.notes || null,
-    })
-    .select()
-    .single();
-  if (orderErr) throw orderErr;
-
-  // Create order items
-  const orderItems = items.map(item => ({
-    order_id: order.id,
-    product_id: item.product.id,
-    product_name: item.product.name,
-    quantity: item.quantity,
-    unit_price: Number(item.product.price),
-    subtotal: Number(item.product.price) * item.quantity,
-  }));
-  const { error: itemsErr } = await supabase.from("order_items").insert(orderItems);
-  if (itemsErr) throw itemsErr;
-
-  return order;
+  if (error) throw error;
+  return { id: data as string };
 }
 
 export async function getOrders(tenantId: string, startDate?: string, endDate?: string) {

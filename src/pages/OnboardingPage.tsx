@@ -25,57 +25,38 @@ export default function OnboardingPage() {
 
   if (loading) return <div className="min-h-screen flex items-center justify-center text-muted-foreground">Carregando...</div>;
 
-  <p className="text-sm text-muted-foreground text-center">
-  Cadastro disponível apenas para clientes autorizados.
-</p>
- const handleSubmit = async (e: React.FormEvent) => {
-  e.preventDefault();
-  if (!user) return;
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!user) return;
 
-  const allowedEmails = [
-    "seuemail@gmail.com",
-    "cliente@empresa.com"
-  ];
+    setLoading(true);
 
-  const email = user.email || "";
+    try {
+      // The server-side allowlist (allowed_signup_emails + RLS policy on
+      // tenants) is the source of truth — non-allowed users get a 403 here.
+      await createTenant({
+        owner_id: user.id,
+        name,
+        slug: slugify(name),
+        whatsapp: whatsapp.replace(/\D/g, ""),
+        ativo: "N",
+      });
 
-  const isAllowed = allowedEmails.includes(email);
-
-  // BLOQUEIO DE LEAD (não autorizado)
-  if (!isAllowed) {
-    const message = `Olá! Tenho interesse no cardápio digital.%0A
-Nome do restaurante: ${name}%0A
-WhatsApp: ${whatsapp}%0A
-Email: ${email}`;
-
-    window.open(
-      `https://wa.me/5581998446497?text=${message}`,
-      "_blank"
-    );
-
-    toast.error("Recebemos seu interesse. Em breve entraremos em contato.");
-    return;
-  }
-
-  setLoading(true);
-
-  try {
-    await createTenant({
-      owner_id: user.id,
-      name,
-      slug: slugify(name),
-      whatsapp: whatsapp.replace(/\D/g, ""),
-      ativo: "N",
-    });
-
-    toast.success("Restaurante criado com sucesso!");
-    navigate("/admin");
-  } catch (err: any) {
-    toast.error(err.message || "Erro ao criar restaurante");
-  } finally {
-    setLoading(false);
-  }
-};
+      toast.success("Restaurante criado com sucesso!");
+      navigate("/admin");
+    } catch (err: any) {
+      const msg = err?.message || "";
+      if (err?.code === "42501" || /row-level security|permission denied/i.test(msg)) {
+        const wa = `Olá! Tenho interesse no cardápio digital.%0ANome do restaurante: ${name}%0AWhatsApp: ${whatsapp}%0AEmail: ${user.email || ""}`;
+        window.open(`https://wa.me/5581998446497?text=${wa}`, "_blank");
+        toast.error("Cadastro disponível apenas para clientes autorizados. Recebemos seu interesse.");
+      } else {
+        toast.error(msg || "Erro ao criar restaurante");
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-background flex items-center justify-center px-4">
