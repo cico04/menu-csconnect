@@ -32,27 +32,30 @@ export default function OnboardingPage() {
     setLoading(true);
 
     try {
-      // 1. Cria o Tenant (o backend já cuida do registro)
-      const newTenant = await createTenant({
-        name,
-        whatsapp,
+      // 1. Tenta criar o registro na tabela tenants
+      // Se você estiver usando o 'createTenant' original do Lovable, 
+      // ele deve respeitar o owner_id do usuário logado.
+      await createTenant({
+        name: name,
+        whatsapp: whatsapp,
         owner_id: user.id,
         slug: slugify(name),
+        ativo: 'N',
       });
 
-      // 2. DISPARO DO AVISO PARA O SEU WHATSAPP
-      // O encodeURIComponent garante que os espaços e caracteres fiquem corretos no link
+      // 2. DISPARO DO WHATSAPP (SÓ ACONTECE SE O INSERT ACIMA DER CERTO)
+      // Substitua pelo seu link de API ou o wa.me como você prefere
       const message = `Novo cadastro no CS Connect!%0A%0ALoja: ${name}%0AWhatsApp: ${whatsapp}%0AEmail: ${user.email}`;
       const url = `https://wa.me/5581998446497?text=${message}`;
       
-      // Abre o WhatsApp no navegador para enviar o aviso para você
+      // Abre o aviso no WhatsApp
       window.open(url, '_blank');
 
       toast.success("Loja criada com sucesso!");
       navigate("/admin", { replace: true });
     } catch (err: any) {
-      const msg = err.message || "Erro ao criar restaurante";
-      toast.error(msg);
+      console.error(err);
+      toast.error("Erro ao criar restaurante. Verifique as permissões.");
     } finally {
       setLoading(false);
     }
