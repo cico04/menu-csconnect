@@ -47,13 +47,13 @@ export default function SettingsPage() {
   });
 
   const themeOptions = [
-    "#f97316",
-    "#ef4444",
-    "#22c55e",
-    "#3b82f6",
-    "#eab308",
-    "#a855f7",
-    "#111827",
+    "#FF512F", // Laranja vibrante (Sunset)
+    "#FF007A", // Rosa/Magenta moderno
+    "#00F2FE", // Azul oceano claro
+    "#10D19D", // Verde esmeralda/mint
+    "#7F00FF", // Roxo profundo
+    "#FFD700", // Amarelo ouro premium
+    "#0F2027", // Preto azulado (Dark mode sofisticado)
   ];
 
   const handleLogoUpload = async (
