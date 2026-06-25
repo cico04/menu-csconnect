@@ -92,7 +92,7 @@ function MenuContent({ tenant }: { tenant: any }) {
       {/* Header */}
       <div
         className="px-4 pt-8 pb-6"
-        style={{ backgroundColor: "var(--tenant-color)" }}
+        style={{ background: "var(--tenant-color)" }} // <-- Alterado de backgroundColor para background
       >
         <div className="max-w-lg mx-auto">
           <div className="flex items-center gap-4 mb-4">
