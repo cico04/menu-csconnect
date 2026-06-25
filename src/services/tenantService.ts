@@ -2,11 +2,12 @@ import { supabase } from "@/integrations/supabase/client";
 import type { TenantInsert } from "@/types";
 
 export async function getTenantBySlug(slug: string) {
+  // owner_id is intentionally excluded — it is restricted from anon reads
+  // at the database layer to avoid leaking auth user ids.
   const { data, error } = await supabase
     .from("tenants")
     .select(`
       id,
-      owner_id,
       name,
       slug,
       whatsapp,

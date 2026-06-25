@@ -64,7 +64,8 @@ export default function SettingsPage() {
 
     try {
       const fileExt = file.name.split(".").pop();
-      const fileName = `${tenant.id}-${Date.now()}.${fileExt}`;
+      // Storage RLS requires the first path segment to equal the tenant id
+      const fileName = `${tenant.id}/${Date.now()}.${fileExt}`;
 
       const { error: uploadError } = await supabase.storage
         .from("logo")

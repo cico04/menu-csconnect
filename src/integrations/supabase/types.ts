@@ -14,6 +14,21 @@ export type Database = {
   }
   public: {
     Tables: {
+      allowed_signup_emails: {
+        Row: {
+          created_at: string
+          email: string
+        }
+        Insert: {
+          created_at?: string
+          email: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+        }
+        Relationships: []
+      }
       categories: {
         Row: {
           created_at: string
@@ -337,7 +352,15 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      is_tenant_owner: { Args: { _tenant_id: string }; Returns: boolean }
+      create_order: {
+        Args: {
+          p_customer: Json
+          p_items: Json
+          p_notes?: string
+          p_tenant_id: string
+        }
+        Returns: string
+      }
     }
     Enums: {
       [_ in never]: never
