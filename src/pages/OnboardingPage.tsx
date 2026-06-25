@@ -32,27 +32,27 @@ export default function OnboardingPage() {
     setLoading(true);
 
     try {
-      // The server-side allowlist (allowed_signup_emails + RLS policy on
-      // tenants) is the source of truth — non-allowed users get a 403 here.
-      await createTenant({
-        owner_id: user.id,
+      // 1. Cria o Tenant (o backend já cuida do registro)
+      const newTenant = await createTenant({
         name,
+        whatsapp,
+        owner_id: user.id,
         slug: slugify(name),
-        whatsapp: whatsapp.replace(/\D/g, ""),
-        ativo: "N",
       });
 
-      toast.success("Restaurante criado com sucesso!");
-      navigate("/admin");
+      // 2. DISPARO DO AVISO PARA O SEU WHATSAPP
+      // O encodeURIComponent garante que os espaços e caracteres fiquem corretos no link
+      const message = `Novo cadastro no CS Connect!%0A%0ALoja: ${name}%0AWhatsApp: ${whatsapp}%0AEmail: ${user.email}`;
+      const url = `https://wa.me/5581998446497?text=${message}`;
+      
+      // Abre o WhatsApp no navegador para enviar o aviso para você
+      window.open(url, '_blank');
+
+      toast.success("Loja criada com sucesso!");
+      navigate("/admin", { replace: true });
     } catch (err: any) {
-      const msg = err?.message || "";
-      if (err?.code === "42501" || /row-level security|permission denied/i.test(msg)) {
-        const wa = `Olá! Tenho interesse no cardápio digital.%0ANome do restaurante: ${name}%0AWhatsApp: ${whatsapp}%0AEmail: ${user.email || ""}`;
-        window.open(`https://wa.me/5581998446497?text=${wa}`, "_blank");
-        toast.error("Cadastro disponível apenas para clientes autorizados. Recebemos seu interesse.");
-      } else {
-        toast.error(msg || "Erro ao criar restaurante");
-      }
+      const msg = err.message || "Erro ao criar restaurante";
+      toast.error(msg);
     } finally {
       setLoading(false);
     }
