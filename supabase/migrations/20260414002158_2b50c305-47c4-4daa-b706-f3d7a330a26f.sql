@@ -93,6 +93,10 @@ AS $$
   )
 $$;
 
+-- Dando permissão para os usuários executarem a função
+GRANT EXECUTE ON FUNCTION public.is_tenant_owner(UUID) TO authenticated;
+GRANT EXECUTE ON FUNCTION public.is_tenant_owner(UUID) TO service_role;
+
 -- TENANTS policies
 CREATE POLICY "Anyone can view tenants" ON public.tenants FOR SELECT USING (true);
 CREATE POLICY "Owners can insert tenants" ON public.tenants FOR INSERT WITH CHECK (auth.uid() = owner_id);
